@@ -61,6 +61,7 @@ Both scripts use the function name `ai-app` in `eu-central-1`. Change them with 
 backend/
   lambda_function.py   the Lambda function (Python 3.13)
   iam-policy.json      lets the function call Bedrock
+  function-url-policy.json  lets anyone call the public Function URL
   test-event.json      a test event for the Lambda console
 frontend/
   app.html             the web page (one file, no build step)
@@ -80,7 +81,7 @@ steps/                 the step-by-step guide
 | `ValidationException` about the model | Wrong region or model ID | Use `eu-central-1` and `MODEL_ID = "eu.amazon.nova-lite-v1:0"` |
 | "You don't have access to the model" | Model not enabled | Bedrock > Model access > enable Amazon Nova Lite |
 | Page says "Could not reach the app" | CORS not set or wrong URL | Check the CORS settings in step 3.1 and paste the full URL with `https://` |
-| `Forbidden` from the URL | Auth type is AWS_IAM | Recreate the Function URL with auth type NONE |
+| `Forbidden` from the URL | Auth type is AWS_IAM, or a public permission is missing | Recreate the Function URL with auth type NONE, and check the function's resource-based policy matches [`function-url-policy.json`](backend/function-url-policy.json) |
 | Your change does nothing | Code not deployed | Choose **Deploy** after every edit |
 | `ThrottlingException` | Too many requests at once | Wait 10 seconds and try again |
 
