@@ -12,6 +12,8 @@ flowchart LR
     B -- "reply" --> A
 ```
 
+**Try the finished app:** [Chef Kai live demo](https://sbgl-chef-kai-demo-18bf86.s3.eu-central-1.amazonaws.com/index.html) (online during the 16 Dec 2026 workshop; taken down afterwards).
+
 **Level:** beginner. No AI experience needed. **Cost:** a few cents at most. **Region:** Europe (Frankfurt) `eu-central-1`.
 
 ## Get the code
